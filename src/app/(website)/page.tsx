@@ -1,0 +1,1 @@
+import {Website} from '@/features/website/Website';export default function Page(){return <Website/>}

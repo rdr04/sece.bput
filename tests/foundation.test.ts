@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseEnvironment} from '../backend/config/environment.ts';
+import {success,failure} from '../backend/http/responses.ts';
+import {pagination} from '../shared/schemas/pagination.ts';
+import {objectName,uploadMetadata} from '../shared/schemas/storage.ts';
+test('disabled foundation needs no credentials',()=>assert.equal(parseEnvironment({}).BACKEND_ENABLED,'false'));
+test('enabled backend requires configuration without printing values',()=>assert.throws(()=>parseEnvironment({BACKEND_ENABLED:'true'}),/requires/));
+test('local cannot connect hosted data',()=>assert.throws(()=>parseEnvironment({NEXT_PUBLIC_SUPABASE_URL:'https://example.supabase.co'}),/isolation/));
+test('public privileged variables rejected',()=>assert.throws(()=>parseEnvironment({NEXT_PUBLIC_SERVICE_ROLE_KEY:'test-value'}),/Forbidden/));
+test('production requires HTTPS',()=>assert.throws(()=>parseEnvironment({APP_ENV:'production'}),/HTTPS/));
+test('response contracts and no-store',async()=>{const response=success({status:'ok'});assert.equal(response.headers.get('cache-control'),'no-store');assert.equal((await response.json()).success,true);const err=failure('NOT_READY',503);assert.equal(err.status,503);assert.equal((await err.json()).error.code,'NOT_READY');});
+test('bounded queries and safe object paths',()=>{assert.equal(pagination.parse({}).limit,25);assert.throws(()=>pagination.parse({limit:101}));assert.throws(()=>objectName('../escape','pdf'));assert.match(objectName(crypto.randomUUID(),'pdf'),/\.pdf$/);assert.throws(()=>uploadMetadata.parse({size:6000000,type:'text/html'}));});

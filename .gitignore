@@ -1,0 +1,141 @@
+# Dependencies
+/node_modules/
+/.pnp
+.pnp.*
+/.yarn/
+
+# Next.js
+/.next/
+/out/
+/next-env.d.ts
+
+# Production builds
+/build/
+/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+
+# Vercel
+.vercel/
+
+# Testing
+/coverage/
+/playwright-report/
+/test-results/
+
+# Cache
+.cache/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+/temp/
+/tmp/
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.pnpm-store/
+
+# Next.js builds and development cache
+/.next/
+/.next-*/
+/out/
+/build/
+/dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Secrets and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+credentials.json
+secrets.json
+
+# Vercel
+.vercel/
+
+# Supabase local files
+/supabase/.temp/
+/supabase/.branches/
+
+# Testing and QA
+/coverage/
+/playwright-report/
+/playwright/.cache/
+/test-results/
+/artifacts/
+/blob-report/
+
+# Generated audit evidence
+/docs/readiness-evidence/
+/docs/readiness-*.txt
+/docs/hydration-diagnosis.txt
+/docs/legacy-reference-inspection.txt
+/docs/backend/lint-results.json
+/reference-inspection.txt
+
+# Cache
+.cache/
+.turbo/
+.eslintcache
+.swc/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+/tmp/
+/temp/

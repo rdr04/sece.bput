@@ -1,0 +1,370 @@
+{
+  "/council/software-head": {
+    "section": "Home",
+    "sub": ""
+  },
+  "/council/software-head/ready-to-publish": {
+    "section": "Ready to Publish",
+    "sub": ""
+  },
+  "/council/software-head/publishing": {
+    "section": "Publishing",
+    "sub": "Drafts"
+  },
+  "/council/software-head/publishing/drafts": {
+    "section": "Publishing",
+    "sub": "Drafts"
+  },
+  "/council/software-head/publishing/scheduled": {
+    "section": "Publishing",
+    "sub": "Scheduled items"
+  },
+  "/council/software-head/publishing/history": {
+    "section": "Publishing",
+    "sub": "Publish history"
+  },
+  "/council/software-head/publishing/rollback": {
+    "section": "Publishing",
+    "sub": "Rollback points"
+  },
+  "/council/software-head/publishing/staging": {
+    "section": "Publishing",
+    "sub": "Staging preview"
+  },
+  "/council/software-head/cms": {
+    "section": "Content (CMS)",
+    "sub": "Homepage sections"
+  },
+  "/council/software-head/cms/homepage": {
+    "section": "Content (CMS)",
+    "sub": "Homepage sections"
+  },
+  "/council/software-head/cms/banners": {
+    "section": "Content (CMS)",
+    "sub": "Banners & sliders"
+  },
+  "/council/software-head/cms/popups": {
+    "section": "Content (CMS)",
+    "sub": "Popups & themes"
+  },
+  "/council/software-head/cms/reels": {
+    "section": "Content (CMS)",
+    "sub": "Reels & social feed"
+  },
+  "/council/software-head/cms/gallery": {
+    "section": "Content (CMS)",
+    "sub": "Gallery albums"
+  },
+  "/council/software-head/cms/documents-library": {
+    "section": "Content (CMS)",
+    "sub": "Documents library"
+  },
+  "/council/software-head/cms/team-page": {
+    "section": "Content (CMS)",
+    "sub": "Team page"
+  },
+  "/council/software-head/cms/faculty-and-alumni": {
+    "section": "Content (CMS)",
+    "sub": "Faculty & alumni"
+  },
+  "/council/software-head/cms/sponsors-and-achievements": {
+    "section": "Content (CMS)",
+    "sub": "Sponsors & achievements"
+  },
+  "/council/software-head/cms/about-contact-faq-and-footer": {
+    "section": "Content (CMS)",
+    "sub": "About, Contact, FAQ & footer"
+  },
+  "/council/software-head/communication": {
+    "section": "Communication",
+    "sub": "Announcements"
+  },
+  "/council/software-head/communication/announcements": {
+    "section": "Communication",
+    "sub": "Announcements"
+  },
+  "/council/software-head/communication/push-composer": {
+    "section": "Communication",
+    "sub": "Push composer"
+  },
+  "/council/software-head/communication/email-and-sms": {
+    "section": "Communication",
+    "sub": "Email & SMS"
+  },
+  "/council/software-head/communication/templates": {
+    "section": "Communication",
+    "sub": "Templates"
+  },
+  "/council/software-head/communication/delivery-analytics": {
+    "section": "Communication",
+    "sub": "Delivery analytics"
+  },
+  "/council/software-head/communication/chat-moderation": {
+    "section": "Communication",
+    "sub": "Chat moderation"
+  },
+  "/council/software-head/members": {
+    "section": "Members",
+    "sub": "Member directory"
+  },
+  "/council/software-head/members/directory": {
+    "section": "Members",
+    "sub": "Member directory"
+  },
+  "/council/software-head/members/csv-import": {
+    "section": "Members",
+    "sub": "CSV import"
+  },
+  "/council/software-head/members/import-history": {
+    "section": "Members",
+    "sub": "Import history"
+  },
+  "/council/software-head/members/join-requests": {
+    "section": "Members",
+    "sub": "Join requests"
+  },
+  "/council/software-head/members/roles-permissions": {
+    "section": "Members",
+    "sub": "Roles & permissions"
+  },
+  "/council/software-head/members/suspended": {
+    "section": "Members",
+    "sub": "Suspended accounts"
+  },
+  "/council/software-head/members/alumni": {
+    "section": "Members",
+    "sub": "Alumni & renewals"
+  },
+  "/council/software-head/events": {
+    "section": "Events",
+    "sub": "Event management"
+  },
+  "/council/software-head/events/event-management": {
+    "section": "Events",
+    "sub": "Event management"
+  },
+  "/council/software-head/events/registrations": {
+    "section": "Events",
+    "sub": "Registrations"
+  },
+  "/council/software-head/events/qr-attendance": {
+    "section": "Events",
+    "sub": "QR attendance"
+  },
+  "/council/software-head/events/certificates-and-id-cards": {
+    "section": "Events",
+    "sub": "Certificates & ID cards"
+  },
+  "/council/software-head/events/post-event-reports": {
+    "section": "Events",
+    "sub": "Post-event reports"
+  },
+  "/council/software-head/finance": {
+    "section": "Finance",
+    "sub": "Fees & payments"
+  },
+  "/council/software-head/finance/fees-and-payments": {
+    "section": "Finance",
+    "sub": "Fees & payments"
+  },
+  "/council/software-head/finance/expenses": {
+    "section": "Finance",
+    "sub": "Expenses"
+  },
+  "/council/software-head/finance/budget-requests": {
+    "section": "Finance",
+    "sub": "Budget requests"
+  },
+  "/council/software-head/finance/financial-reports": {
+    "section": "Finance",
+    "sub": "Financial reports"
+  },
+  "/council/software-head/forms-and-voting": {
+    "section": "Forms and Voting",
+    "sub": "Form builder"
+  },
+  "/council/software-head/forms-and-voting/form-builder": {
+    "section": "Forms and Voting",
+    "sub": "Form builder"
+  },
+  "/council/software-head/forms-and-voting/surveys-and-polls": {
+    "section": "Forms and Voting",
+    "sub": "Surveys & polls"
+  },
+  "/council/software-head/forms-and-voting/elections": {
+    "section": "Forms and Voting",
+    "sub": "Elections"
+  },
+  "/council/software-head/support": {
+    "section": "Support and Moderation",
+    "sub": "Support tickets"
+  },
+  "/council/software-head/support/support-tickets": {
+    "section": "Support and Moderation",
+    "sub": "Support tickets"
+  },
+  "/council/software-head/support/reported-content": {
+    "section": "Support and Moderation",
+    "sub": "Reported content"
+  },
+  "/council/software-head/support/feedback-and-complaints": {
+    "section": "Support and Moderation",
+    "sub": "Feedback & complaints"
+  },
+  "/council/software-head/support/view-as-member": {
+    "section": "Support and Moderation",
+    "sub": "View as member"
+  },
+  "/council/software-head/security": {
+    "section": "Security",
+    "sub": "Admin accounts"
+  },
+  "/council/software-head/security/admin-accounts": {
+    "section": "Security",
+    "sub": "Admin accounts"
+  },
+  "/council/software-head/security/2fa-and-sessions": {
+    "section": "Security",
+    "sub": "2FA & sessions"
+  },
+  "/council/software-head/security/login-history": {
+    "section": "Security",
+    "sub": "Login history"
+  },
+  "/council/software-head/security/access-restrictions": {
+    "section": "Security",
+    "sub": "Access restrictions"
+  },
+  "/council/software-head/security/spam-filters": {
+    "section": "Security",
+    "sub": "Spam filters"
+  },
+  "/council/software-head/security/audit-log": {
+    "section": "Security",
+    "sub": "Audit log"
+  },
+  "/council/software-head/app-settings": {
+    "section": "App Settings",
+    "sub": "Brand settings"
+  },
+  "/council/software-head/app-settings/brand-settings": {
+    "section": "App Settings",
+    "sub": "Brand settings"
+  },
+  "/council/software-head/app-settings/feature-switches": {
+    "section": "App Settings",
+    "sub": "Feature switches"
+  },
+  "/council/software-head/app-settings/maintenance-and-versions": {
+    "section": "App Settings",
+    "sub": "Maintenance & versions"
+  },
+  "/council/software-head/app-settings/rollout-and-beta-testers": {
+    "section": "App Settings",
+    "sub": "Rollout & beta testers"
+  },
+  "/council/software-head/app-settings/what-s-new-and-languages": {
+    "section": "App Settings",
+    "sub": "What’s new & languages"
+  },
+  "/council/software-head/integrations": {
+    "section": "Integrations and Data",
+    "sub": "Integrations"
+  },
+  "/council/software-head/integrations/integrations": {
+    "section": "Integrations and Data",
+    "sub": "Integrations"
+  },
+  "/council/software-head/integrations/api-credentials-and-webhooks": {
+    "section": "Integrations and Data",
+    "sub": "API credentials & webhooks"
+  },
+  "/council/software-head/integrations/exports": {
+    "section": "Integrations and Data",
+    "sub": "Exports"
+  },
+  "/council/software-head/integrations/backups-and-restore": {
+    "section": "Integrations and Data",
+    "sub": "Backups & restore"
+  },
+  "/council/software-head/integrations/privacy-and-consent": {
+    "section": "Integrations and Data",
+    "sub": "Privacy & consent"
+  },
+  "/council/software-head/integrations/data-retention": {
+    "section": "Integrations and Data",
+    "sub": "Data retention"
+  },
+  "/council/software-head/developer-operations": {
+    "section": "Developer Operations",
+    "sub": "Repositories"
+  },
+  "/council/software-head/developer-operations/repositories": {
+    "section": "Developer Operations",
+    "sub": "Repositories"
+  },
+  "/council/software-head/developer-operations/deployments": {
+    "section": "Developer Operations",
+    "sub": "Deployments"
+  },
+  "/council/software-head/developer-operations/system-monitoring": {
+    "section": "Developer Operations",
+    "sub": "System monitoring"
+  },
+  "/council/software-head/developer-operations/crash-reports": {
+    "section": "Developer Operations",
+    "sub": "Crash reports"
+  },
+  "/council/software-head/developer-operations/storage-and-bandwidth": {
+    "section": "Developer Operations",
+    "sub": "Storage & bandwidth"
+  },
+  "/council/software-head/hod-oversight": {
+    "section": "HOD Oversight",
+    "sub": "Change report"
+  },
+  "/council/software-head/hod-oversight/change-report": {
+    "section": "HOD Oversight",
+    "sub": "Change report"
+  },
+  "/council/software-head/hod-oversight/weekly-summary": {
+    "section": "HOD Oversight",
+    "sub": "Weekly summary"
+  },
+  "/council/software-head/notifications": {
+    "section": "Notifications",
+    "sub": ""
+  },
+  "/council/software-head/tasks": {
+    "section": "Tasks",
+    "sub": ""
+  },
+  "/council/software-head/profile": {
+    "section": "Profile",
+    "sub": ""
+  },
+  "/council/software-head/academic-management": {
+    "section": "Members",
+    "sub": "Academic overview"
+  },
+  "/council/software-head/academic-management/batches": {
+    "section": "Members",
+    "sub": "Admission batches"
+  },
+  "/council/software-head/academic-management/progression": {
+    "section": "Members",
+    "sub": "Annual progression"
+  },
+  "/council/software-head/academic-management/programme-transfers": {
+    "section": "Members",
+    "sub": "Programme transfers"
+  },
+  "/council/software-head/academic-management/public-directory": {
+    "section": "Members",
+    "sub": "Public directory"
+  },
+  "/council/software-head/audit-logs": {
+    "section": "Security",
+    "sub": "Audit log"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "/welcome": "welcome",
+  "/login": "login",
+  "/activate": "activate",
+  "/forgot-password": "reset",
+  "/verify-otp": "otp",
+  "/student": "Overview",
+  "/student/profile": "Profile",
+  "/student/profile/edit": "Profile",
+  "/student/academic": "Profile",
+  "/student/academic/programme-transfer": "Profile",
+  "/student/projects": "Projects",
+  "/student/communities": "Communities",
+  "/student/events": "Events",
+  "/student/research": "Research",
+  "/student/learning": "Learning",
+  "/student/achievements": "Achievements",
+  "/student/opportunities": "Opportunities",
+  "/student/messages": "Messages",
+  "/student/settings": "Settings",
+  "/student/personalize": "Personalize workspace",
+  "/student/portfolio": "Public Portfolio"
+}

@@ -1,0 +1,1 @@
+-- No automatic seeds. Synthetic fixtures are applied explicitly by local-only tooling.

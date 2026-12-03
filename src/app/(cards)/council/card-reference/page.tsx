@@ -1,0 +1,1 @@
+import {CouncilCards} from '@/features/cards/CouncilCards';export default function Page(){return <CouncilCards/>}

@@ -1,0 +1,109 @@
+:root {
+  --sece-nav-white-background: #ffffffdb;
+  --sece-nav-white-text: #0071e3;
+  --sece-nav-white-border: #0071e326;
+  --sece-nav-blue-background: #ffffff20;
+  --sece-nav-blue-text: #ffffff;
+  --sece-nav-blue-border: #ffffff60;
+}
+
+.nh-nav {
+  color: var(--sece-nav-white-text);
+  background: var(--sece-nav-white-background);
+  border-bottom-color: var(--sece-nav-white-border);
+}
+
+.nh-nav .nh-brand,
+.nh-nav .nh-links > a:not(.nh-pill),
+.nh-nav .sn-menu {
+  color: var(--sece-nav-white-text);
+}
+
+.nh-nav[data-tone="blue"] {
+  color: var(--sece-nav-blue-text);
+  background: rgba(255, 255, 255, var(--sn-blue-alpha, 0.125));
+  border-bottom-color: var(--sece-nav-blue-border);
+}
+
+.nh-nav[data-tone="blue"] .nh-brand,
+.nh-nav[data-tone="blue"] .nh-links > a:not(.nh-pill),
+.nh-nav[data-tone="blue"] .sn-menu {
+  color: var(--sece-nav-blue-text);
+}
+
+.nh-nav .nh-brand small {
+  color: inherit;
+}
+
+.nh-nav {
+  background: rgba(255, 255, 255, var(--sn-alpha, 0.86));
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-bottom-color: var(--sece-nav-white-border);
+  box-shadow:
+    0 10px 36px rgba(20, 36, 58, var(--sn-shadow, 0.08)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.dash-header,
+.topbar,
+.bottom,
+.dash-bottom {
+  color: var(--sece-nav-white-text);
+  background-color: var(--sece-nav-white-background);
+  border-color: var(--sece-nav-white-border);
+}
+
+.sidebar {
+  border-color: var(--sece-nav-white-border);
+}
+
+.sidebar .navitem,
+.sidebar .navitem svg,
+.dash-header .brand,
+.dash-header .brand small,
+.dash-icon,
+.dash-nav,
+.dash-bottom button,
+.topbar .crumb,
+.topbar .crumb b,
+.topbar .tools button,
+.mobile-brand,
+.bottom div,
+.header .brand,
+.header .brand small,
+.header .back {
+  color: var(--sece-nav-white-text);
+}
+
+.dash-header .dash-icon {
+  border-color: var(--sece-nav-white-border);
+}
+
+.dash-sidebar .dash-nav[aria-current="page"],
+.dash-bottom button[aria-current="page"] {
+  color: var(--sece-nav-white-text);
+}
+
+#dash-profile .topbar .crumb,
+#dash-profile .topbar .crumb strong,
+#dash-profile .topbar .tools,
+#dash-profile .sidebar .navitem,
+#dash-profile .bottom div {
+  color: var(--sece-nav-white-text);
+}
+
+#dash-profile .topbar {
+  background-color: var(--sece-nav-white-background);
+  border-bottom-color: var(--sece-nav-white-border);
+}
+
+#dash-profile .sidebar {
+  border-right-color: var(--sece-nav-white-border);
+}
+
+#dash-profile .bottom {
+  background-color: var(--sece-nav-white-background);
+  border-color: var(--sece-nav-white-border);
+}

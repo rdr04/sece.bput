@@ -1,0 +1,72 @@
+{
+  "/Volunteers/DSC_7709(1).jpg": {
+    "originalBytes": 1478052,
+    "small": "/Volunteers/optimized/DSC_7709-1--360.webp",
+    "smallBytes": 28290,
+    "large": "/Volunteers/optimized/DSC_7709-1--720.webp",
+    "largeBytes": 63842
+  },
+  "/Volunteers/DSC_7709.JPG": {
+    "originalBytes": 1532534,
+    "small": "/Volunteers/optimized/DSC_7709-360.webp",
+    "smallBytes": 28290,
+    "large": "/Volunteers/optimized/DSC_7709-720.webp",
+    "largeBytes": 69810
+  },
+  "/Volunteers/DSC_7710.JPG": {
+    "originalBytes": 2143126,
+    "small": "/Volunteers/optimized/DSC_7710-360.webp",
+    "smallBytes": 20028,
+    "large": "/Volunteers/optimized/DSC_7710-720.webp",
+    "largeBytes": 51238
+  },
+  "/Volunteers/DSC_7766.JPG": {
+    "originalBytes": 9304108,
+    "small": "/Volunteers/optimized/DSC_7766-360.webp",
+    "smallBytes": 11218,
+    "large": "/Volunteers/optimized/DSC_7766-720.webp",
+    "largeBytes": 26524
+  },
+  "/Volunteers/DSC_8280.JPG": {
+    "originalBytes": 8494675,
+    "small": "/Volunteers/optimized/DSC_8280-360.webp",
+    "smallBytes": 8598,
+    "large": "/Volunteers/optimized/DSC_8280-720.webp",
+    "largeBytes": 22088
+  },
+  "/Volunteers/DSC_8911.JPG": {
+    "originalBytes": 9215780,
+    "small": "/Volunteers/optimized/DSC_8911-360.webp",
+    "smallBytes": 10602,
+    "large": "/Volunteers/optimized/DSC_8911-720.webp",
+    "largeBytes": 24080
+  },
+  "/Volunteers/DSC_9218.JPG": {
+    "originalBytes": 11906515,
+    "small": "/Volunteers/optimized/DSC_9218-360.webp",
+    "smallBytes": 34814,
+    "large": "/Volunteers/optimized/DSC_9218-720.webp",
+    "largeBytes": 93544
+  },
+  "/Volunteers/DSC_9233.JPG": {
+    "originalBytes": 12346115,
+    "small": "/Volunteers/optimized/DSC_9233-360.webp",
+    "smallBytes": 20642,
+    "large": "/Volunteers/optimized/DSC_9233-720.webp",
+    "largeBytes": 58138
+  },
+  "/Volunteers/DSC_9234.JPG": {
+    "originalBytes": 11271106,
+    "small": "/Volunteers/optimized/DSC_9234-360.webp",
+    "smallBytes": 18294,
+    "large": "/Volunteers/optimized/DSC_9234-720.webp",
+    "largeBytes": 48234
+  },
+  "/Volunteers/DSC_9235.JPG": {
+    "originalBytes": 11078264,
+    "small": "/Volunteers/optimized/DSC_9235-360.webp",
+    "smallBytes": 18872,
+    "large": "/Volunteers/optimized/DSC_9235-720.webp",
+    "largeBytes": 49984
+  }
+}

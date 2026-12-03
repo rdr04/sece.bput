@@ -1,0 +1,16 @@
+begin;
+select plan(8);
+select ok((select bool_and(relrowsecurity) from pg_class where oid in (select c.oid from pg_class c join pg_namespace n on c.relnamespace=n.oid where n.nspname='public' and c.relkind='r')), 'All application tables have RLS');
+set local role anon;
+select throws_ok('select * from public.student_eligibility','42501',null,'Anonymous eligibility denied');
+select throws_ok('select * from public.council_invitations','42501',null,'Anonymous invitations denied');
+reset role;
+set local role authenticated;
+select is((select count(*) from public.profiles),0::bigint,'No other private profiles');
+select throws_ok('insert into public.user_roles(user_id,role_id) values(gen_random_uuid(),gen_random_uuid())','42501',null,'Role self assignment denied');
+select throws_ok('delete from public.audit_logs','42501',null,'Audit deletion denied');
+select is(public.has_permission('cms.publish'),false,'No implicit publishing grants');
+select is((select count(*) from storage.objects),0::bigint,'Private objects not readable');
+reset role;
+select * from finish();
+rollback;
