@@ -24,20 +24,24 @@ export function HODRevealSection() {
             className="vision-title"
             id="vision-title"
           >
-            <span aria-hidden="true" className="vision-word" data-style-id={0}>
-              <span className="vision-word-inner">The</span>
+            <span className="vision-line">
+              <span aria-hidden="true" className="vision-word" data-style-id={0}>
+                <span className="vision-word-inner">The</span>
+              </span>
+              <span aria-hidden="true" className="vision-word" data-style-id={1}>
+                <span className="vision-word-inner">Man</span>
+              </span>
+              <span aria-hidden="true" className="vision-word" data-style-id={2}>
+                <span className="vision-word-inner">Behind</span>
+              </span>
             </span>
-            <span aria-hidden="true" className="vision-word" data-style-id={1}>
-              <span className="vision-word-inner">Man</span>
-            </span>
-            <span aria-hidden="true" className="vision-word" data-style-id={2}>
-              <span className="vision-word-inner">Behind</span>
-            </span>
-            <span aria-hidden="true" className="vision-word" data-style-id={3}>
-              <span className="vision-word-inner">This</span>
-            </span>
-            <span aria-hidden="true" className="vision-word" data-style-id={4}>
-              <span className="vision-word-inner">Vision</span>
+            <span className="vision-line">
+              <span aria-hidden="true" className="vision-word" data-style-id={3}>
+                <span className="vision-word-inner">This</span>
+              </span>
+              <span aria-hidden="true" className="vision-word" data-style-id={4}>
+                <span className="vision-word-inner">Vision</span>
+              </span>
             </span>
           </h2>
           <article aria-label="Leadership profile" className="leader-profile">
