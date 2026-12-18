@@ -7,6 +7,6 @@ import { useState } from 'react';
 export function HeroArtwork({ src, fallback }: { src: string; fallback: string }) {
   const [failed, setFailed] = useState(false);
   return <Image src={failed ? fallback : src} alt="" width={900} height={700}
-    sizes="(max-width: 820px) 35vw, 20vw" loading="eager"
+    sizes="(max-width: 820px) 30vw, 20vw" loading="lazy"
     onError={() => { if (!failed) setFailed(true); }} />;
 }
