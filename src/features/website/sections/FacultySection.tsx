@@ -19,6 +19,7 @@ export function FacultySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const positionRef = useRef({ atStart: true, atEnd: false, current: 0 });
+  const metricsRef = useRef({ max: 0, step: 1 });
   const [position, setPosition] = useState({ atStart: true, atEnd: false, current: 0 });
   const [failedPhotos, setFailedPhotos] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -30,13 +31,14 @@ export function FacultySection() {
   const measure = useCallback(() => {
     const el = elements.current;
     if (!el) return;
-    const max = Math.max(0, el.track.scrollWidth - el.track.clientWidth);
+    const { max, step } = metricsRef.current;
     const x = Math.min(max, Math.max(0, el.track.scrollLeft));
-    const first = el.people[0];
-    const step = first ? first.offsetWidth + parseFloat(getComputedStyle(el.track).columnGap || "0") : 1;
     const next = { atStart: x <= 2, atEnd: x >= max - 2, current: Math.min(facultyMembers.length, Math.floor(x / step) + 1) };
-    positionRef.current = next;
-    setPosition(next);
+    const previous = positionRef.current;
+    if (previous.atStart !== next.atStart || previous.atEnd !== next.atEnd || previous.current !== next.current) {
+      positionRef.current = next;
+      setPosition(next);
+    }
     progressTo.current?.(max ? x / max : 0);
   }, []);
 
@@ -58,17 +60,32 @@ export function FacultySection() {
     const rules = people.map((person) => person.querySelector<HTMLElement>(".faculty-rule")!);
     const progress = section.querySelector<HTMLElement>(".faculty-progress span")!;
     const dot = section.querySelector<HTMLElement>(".faculty-eyebrow-dot")!;
+    const touchDevice = matchMedia("(pointer: coarse), (max-width: 820px)").matches;
+    const observers: IntersectionObserver[] = [];
     elements.current = { section, track, header, eyebrow, titleLines, titleAccent, controls, people, photos, names, roles, roleLines, rules, progress, dot };
-    measure();
+    const updateMetrics = () => {
+      const first = people[0];
+      metricsRef.current = {
+        max: Math.max(0, track.scrollWidth - track.clientWidth),
+        step: first ? first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || "0") : 1,
+      };
+      measure();
+      if (!touchDevice) ScrollTrigger.refresh();
+    };
+    updateMetrics();
 
-    const resize = new ResizeObserver(() => { measure(); ScrollTrigger.refresh(); });
+    const resize = new ResizeObserver(updateMetrics);
     resize.observe(track);
-    const onScroll = () => measure();
+    let scrollFrame = 0;
+    const onScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; measure(); });
+    };
     track.addEventListener("scroll", onScroll, { passive: true });
-    const onImagesReady = () => ScrollTrigger.refresh();
+    const onImagesReady = () => { if (!touchDevice) ScrollTrigger.refresh(); };
     const images = Array.from(track.querySelectorAll<HTMLImageElement>("img"));
     void Promise.all(images.map((image) => image.decode().catch(() => undefined))).then(onImagesReady);
-    const onFontReady = () => ScrollTrigger.refresh();
+    const onFontReady = () => { if (!touchDevice) ScrollTrigger.refresh(); };
     void document.fonts?.ready.then(onFontReady);
 
     gsap.defaults({ ease: "power3.out", duration: 0.6 });
@@ -84,8 +101,10 @@ export function FacultySection() {
         gsap.set(titleAccent, { transformOrigin: "left center", scaleX: 0 });
         gsap.set(controls, { autoAlpha: 0, scale: 0.7 });
         gsap.set(people, { autoAlpha: 0, yPercent: 14 });
-        gsap.set(photos, { clipPath: "inset(100% 0 0 0)" });
-        gsap.set(photoImages, { scale: 1.12, y: 24 });
+        if (!touchDevice) {
+          gsap.set(photos, { clipPath: "inset(100% 0 0 0)" });
+          gsap.set(photoImages, { scale: 1.12, y: 24 });
+        }
         gsap.set([names, roles], { yPercent: 110 });
         gsap.set(rules, { transformOrigin: "left center", scaleX: 0 });
         gsap.set(progress, { transformOrigin: "left center", scaleX: 0 });
@@ -100,15 +119,20 @@ export function FacultySection() {
         const revealPerson = (person: HTMLElement, index: number, duration: number, delay = 0) => {
           const i = people.indexOf(person);
           const tl = gsap.timeline({ delay });
-          tl.to(person, { autoAlpha: 1, yPercent: 0, duration: duration * 0.9 }, 0)
-            .to(photos[i], { clipPath: "inset(0% 0 0 0)", duration, ease: "expo.out" }, 0)
-            .to(photoImages[i], { scale: 1, y: 0, duration, ease: "expo.out", clearProps: "transform" }, 0)
-            .to(names[i], { yPercent: 0, duration: duration * 0.85, ease: "expo.out" }, 0.14)
+          tl.to(person, { autoAlpha: 1, yPercent: 0, duration: duration * 0.9 }, 0);
+          if (!touchDevice) {
+            tl.to(photos[i], { clipPath: "inset(0% 0 0 0)", duration, ease: "expo.out" }, 0)
+              .to(photoImages[i], { scale: 1, y: 0, duration, ease: "expo.out", clearProps: "transform" }, 0);
+          }
+          tl.to(names[i], { yPercent: 0, duration: duration * 0.85, ease: "expo.out" }, 0.14)
             .to(roles[i], { yPercent: 0, duration: duration * 0.85, ease: "expo.out" }, 0.22)
             .to(rules[i], { scaleX: 1, duration: 0.8 }, 0.2)
             .set(person, { clearProps: "transform,opacity" });
         };
-        const intro = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 78%", once: true } });
+        const intro = gsap.timeline({
+          paused: touchDevice,
+          ...(touchDevice ? {} : { scrollTrigger: { trigger: section, start: "top 78%", once: true } }),
+        });
         intro.to(eyebrow, { autoAlpha: 1, y: 0, duration: 0.6 }, 0)
           .to(titleLines, { yPercent: 0, duration: 0.9, stagger: 0.12, ease: "expo.out" }, 0.1)
           .to(controls, { scale: 1, autoAlpha: 1, duration: 0.5, stagger: 0.08, ease: "back.out(2)" }, 0.3)
@@ -117,9 +141,26 @@ export function FacultySection() {
           .to(progress, { scaleX: 1, duration: 0.8 }, 0.9)
           .call(() => firstVisible.forEach((person, index) => revealPerson(person, index, 1, 0.35 + index * 0.09)), undefined, 0);
 
-        people.filter((person) => !visibleSet.has(person)).forEach((person) => {
-          ScrollTrigger.create({ trigger: person, scroller: track, horizontal: true, start: "left 90%", once: true, onEnter: () => revealPerson(person, people.indexOf(person), 0.8) });
-        });
+        if (touchDevice) {
+          const sectionObserver = new IntersectionObserver(([entry], observer) => {
+            if (entry.isIntersecting) { intro.play(); observer.disconnect(); }
+          }, { threshold: 0.05 });
+          sectionObserver.observe(section);
+          observers.push(sectionObserver);
+          const peopleObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              revealPerson(entry.target as HTMLElement, people.indexOf(entry.target as HTMLElement), 0.7);
+              observer.unobserve(entry.target);
+            });
+          }, { root: track, threshold: 0.15 });
+          people.filter((person) => !visibleSet.has(person)).forEach((person) => peopleObserver.observe(person));
+          observers.push(peopleObserver);
+        } else {
+          people.filter((person) => !visibleSet.has(person)).forEach((person) => {
+            ScrollTrigger.create({ trigger: person, scroller: track, horizontal: true, start: "left 90%", once: true, onEnter: () => revealPerson(person, people.indexOf(person), 0.8) });
+          });
+        }
 
         gsap.matchMedia().add("(hover: hover) and (pointer: fine)", () => {
           const leaveTweens: Array<() => void> = [];
@@ -174,19 +215,23 @@ export function FacultySection() {
           return () => leaveTweens.forEach((cleanup) => cleanup());
         });
 
-        photoImages.forEach((photo, index) => {
+        if (!touchDevice) photoImages.forEach((photo, index) => {
           ScrollTrigger.create({ trigger: photos[index], start: "top bottom", end: "bottom top", scrub: 0.6, onUpdate: (self) => gsap.set(photo, { y: gsap.utils.mapRange(0, 1, 20, -20, self.progress) * (0.9 + index * 0.04) }) });
         });
       });
     }, section);
 
-    const setProgress = gsap.quickTo(progress, "scaleX", { duration: 0.3, ease: "power3.out", overwrite: "auto" });
+    const setProgress = touchDevice
+      ? (value: number) => { progress.style.transform = `scaleX(${value})`; }
+      : gsap.quickTo(progress, "scaleX", { duration: 0.3, ease: "power3.out", overwrite: "auto" });
     progressTo.current = setProgress;
     measure();
     return () => {
       progressTo.current = null;
+      if (scrollFrame) cancelAnimationFrame(scrollFrame);
       track.removeEventListener("scroll", onScroll);
       resize.disconnect();
+      observers.forEach((observer) => observer.disconnect());
       media.revert();
       context.revert();
       elements.current = null;
@@ -204,7 +249,7 @@ export function FacultySection() {
   };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
     const el = elements.current;
     if (!el) return;
     drag.current = { pointerId: event.pointerId, startX: event.clientX, lastX: event.clientX, lastTime: performance.now(), startScroll: el.track.scrollLeft, velocity: 0, moved: false };

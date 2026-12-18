@@ -76,15 +76,18 @@ const FAR=-1500,NEAR=500,mark=qs('.nh-mark'),h1=qs('h1'),lines=all('.nh-ln>span'
 const short=()=>innerHeight<=580&&(innerWidth<=820||innerWidth>innerHeight);const gs=!!(window.gsap&&window.ScrollTrigger);let intro=null,pin=null,nt=null,mqTween=null;
 function idle(dt){if(paused||reduce.matches||!visible)return;tv+=(1-tv)*.05;const d=Math.min(dt,50)/1000*85*tv;for(const o of fl){o.z+=d*o.k;if(o.z>NEAR)o.z-=NEAR-FAR;if(o.z<FAR)o.z+=NEAR-FAR;const a=Math.min(1,(o.z-FAR)/350)*Math.min(1,(NEAR-o.z)/250);o.el.style.transform=`translate3d(0,0,${o.z}px)`;o.el.style.opacity=Math.max(0,a)}if(mqTween)mqTween.timeScale(tv);else{mqpos=(mqpos+dt/16000*tv+1)%1;mq.style.transform=`translateX(${-50*mqpos}%)`}}
 function nativeScroll(){if(reduce.matches||short())return;const p=clamp(-shell.getBoundingClientRect().top/Math.max(1,shell.offsetHeight-hero.offsetHeight));lines.forEach((l,i)=>l.style.transform=`translateX(${(i?14:-14)*p}%)`);cta.style.opacity=1-clamp(p/.5);cta.style.transform=`translateY(${-50*clamp(p/.5)}px)`;lede.forEach((w,i)=>{let q=clamp((p-i*.01)/.5);w.style.opacity=1-q;w.style.transform=`translateY(${-40*q}px)`});mark.style.transform=`translateY(${-14*p}%) scale(${1+.3*p})`;h1.style.opacity=1-clamp((p-.65)/.35);cards.forEach(c=>c.style.transform=`translate(${+c.dataset.dx*8*p}%,${+c.dataset.dy*8*p}%)`);const r=next.getBoundingClientRect(),q=clamp((innerHeight*.8-r.top)/(r.height+innerHeight*.2));nw.forEach((w,i)=>w.style.opacity=.18+.82*clamp(q*nw.length-i));}
-function onScroll(){const now=performance.now(),y=scrollY,d=y-lastY;if(Math.abs(d)>0)tv=Math.sign(d)*(1+Math.min(Math.abs(d)/Math.max(8,now-last)*4,7));lastY=y;last=now;if(!gs)nativeScroll()}
+function onScroll(){const now=performance.now(),y=scrollY,d=y-lastY;if(visible&&Math.abs(d)>0)tv=Math.sign(d)*(1+Math.min(Math.abs(d)/Math.max(8,now-last)*4,7));lastY=y;last=now;if(!gs)nativeScroll()}
 listen(window,'scroll',onScroll,{passive:true});listen(window,'resize',()=>{if(!gs)nativeScroll()},{passive:true});
-function tick(t){let dt=Math.min(50,t-(tick.prev||t));tick.prev=t;idle(dt);raf=requestAnimationFrame(tick)}
-motion.onclick=owned(()=>{paused=!paused;motion.textContent=paused?'▶':'Ⅱ';motion.setAttribute('aria-label',paused?'Play image motion':'Pause image motion');if(mqTween){if(paused)mqTween.pause();else mqTween.resume()}});
-if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(mqTween){if(!visible||paused)mqTween.pause();else mqTween.resume()}},{threshold:0}).observe(hero);
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+function start(){if(!raf&&!paused&&visible&&!reduce.matches&&document.visibilityState!=='hidden')raf=requestAnimationFrame(tick)}
+function tick(t){raf=0;let dt=Math.min(50,t-(tick.prev||t));tick.prev=t;idle(dt);start()}
+motion.onclick=owned(()=>{paused=!paused;motion.textContent=paused?'▶':'Ⅱ';motion.setAttribute('aria-label',paused?'Play image motion':'Pause image motion');if(mqTween){if(paused)mqTween.pause();else mqTween.resume()}if(paused)stop();else start()});
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(mqTween){if(!visible||paused)mqTween.pause();else mqTween.resume()}if(visible)start();else stop()},{threshold:0}).observe(hero);
+listen(document,'visibilitychange',()=>{if(document.visibilityState==='hidden')stop();else start()});
 if(!reduce.matches){if(gs){gsap.registerPlugin(ScrollTrigger);nt=gsap.fromTo(nw,{opacity:.18},{opacity:1,ease:'none',stagger:.12,scrollTrigger:{trigger:next,start:'top 80%',end:'bottom 60%',scrub:true}});mqTween=gsap.to(mq,{xPercent:-50,duration:16,ease:'none',repeat:-1});
 }else{shell.classList.add('nh-native');const ease='cubic-bezier(.16,1,.3,1)';all('.nh-card').forEach((el,i)=>el.animate([{transform:'translateY(160px) scale(.55)',opacity:0},{transform:'none',opacity:1}],{duration:1600,delay:100+i*90,easing:ease}));all('.nh-ch').forEach((el,i)=>el.animate([{transform:'translateY(120%)',opacity:0},{transform:'none',opacity:1}],{duration:1000,delay:500+i*18,easing:ease}));lines.forEach((el,i)=>el.animate([{transform:'translateY(115%)'},{transform:'none'}],{duration:1300,delay:600+i*140,easing:ease}));nativeScroll()}
-raf=requestAnimationFrame(tick)}else fl.forEach(o=>o.el.style.opacity='.8');
-listen(reduce,'change',e=>{if(e.matches){cancelAnimationFrame(raf);intro?.progress(1).kill();pin?.scrollTrigger?.kill(true);pin?.kill();nt?.scrollTrigger?.kill();nt?.kill();mqTween?.kill();shell.classList.remove('nh-native');[nav,mark,h1,cta,...lines,...lede,...cards,...fl.map(o=>o.el),...nw,...all('.nh-card,.nh-ch,.nh-cta>*'),mq].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.removeAttribute('style')})}});
+start()}else fl.forEach(o=>o.el.style.opacity='.8');
+listen(reduce,'change',e=>{if(e.matches){stop();intro?.progress(1).kill();pin?.scrollTrigger?.kill(true);pin?.kill();nt?.scrollTrigger?.kill();nt?.kill();mqTween?.kill();shell.classList.remove('nh-native');[nav,mark,h1,cta,...lines,...lede,...cards,...fl.map(o=>o.el),...nw,...all('.nh-card,.nh-ch,.nh-cta>*'),mq].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.removeAttribute('style')})}else start()});
 })();
 
 ;
@@ -117,7 +120,7 @@ listen(reduce,'change',e=>{if(e.matches){cancelAnimationFrame(raf);intro?.progre
  }
  function schedule(){if(mode==='native'&&!pending)pending=requestAnimationFrame(nativeDraw)}
  function reset(){if(timeline){timeline.scrollTrigger?.kill(true);timeline.revert();timeline=null;}shell.classList.remove('native-pin','static-vision');title.style.removeProperty('font-size');[...words,...inner,hint,portrait,title,profile,...profileLines].forEach(e=>{['transform','opacity','filter','color','translate','scale','rotate','clip-path','visibility'].forEach(k=>e.style.removeProperty(k))});}
- function build(){reset();if(mq.matches||(innerHeight<=580&&(innerWidth<=820||innerWidth>innerHeight))){mode='static';shell.classList.add('static-vision');return;}
+ function build(){reset();if(mq.matches||innerWidth<=820||matchMedia('(pointer: coarse)').matches){mode='static';shell.classList.add('static-vision');return;}
    if(window.gsap&&window.ScrollTrigger){mode='gsap';gsap.registerPlugin(ScrollTrigger);measure();
      gsap.set(words,{x:i=>geom[i].sx,y:i=>geom[i].sy,scale:i=>geom[i].s,transformOrigin:'0 0'});gsap.set(inner,{x:i=>i===0?0:-80,opacity:i=>i===0?1:0,filter:i=>i===0?'blur(0px)':'blur(12px)',color:i=>i===1?blue:ink});
      timeline=gsap.timeline({scrollTrigger:{trigger:section,start:'top top',end:'+=300%',pin:true,pinType:'transform',scrub:1,anticipatePin:1}});
