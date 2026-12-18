@@ -66,6 +66,7 @@ export function useCouncilScroll({
     let lastIndex = -1;
     let disposed = false;
     let resizeObserver: ResizeObserver | null = null;
+    let resizeAnchor: number | null = null;
 
     const viewportHeight = () =>
       window.visualViewport?.height ?? window.innerHeight;
@@ -523,12 +524,33 @@ export function useCouncilScroll({
 
     function scheduleBuild() {
       if (disposed || buildFrame) return;
+      if (
+        resizeAnchor === null &&
+        root.classList.contains("ec-enhanced") &&
+        travel > 0
+      ) {
+        resizeAnchor = clamp(
+          (navbarOffset - shell.getBoundingClientRect().top) / travel,
+        );
+      }
       buildFrame = window.requestAnimationFrame(() => {
         buildFrame = 0;
         build();
+        if (
+          resizeAnchor !== null &&
+          root.classList.contains("ec-enhanced") &&
+          travel > 0
+        ) {
+          const top = shell.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({
+            top: top + navbarOffset - resizeAnchor * travel,
+            behavior: "instant",
+          });
+        }
+        resizeAnchor = null;
+        scheduleUpdate();
       });
     }
-
     const onMediaChange = () => scheduleBuild();
     const onVisibilityChange = () => {
       if (!document.hidden) scheduleUpdate();
@@ -561,6 +583,7 @@ export function useCouncilScroll({
     return () => {
       disposed = true;
       clearAnimation();
+      resizeAnchor = null;
       resizeObserver?.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleBuild);

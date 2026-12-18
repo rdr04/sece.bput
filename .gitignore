@@ -139,3 +139,8 @@ Desktop.ini
 *.bak
 /tmp/
 /temp/
+# Local performance audit tooling
+/.perf-tools/
+
+# Local 4K camera masters; web-ready encodes are tracked under /web/
+/public/Video/HeroVideo/*.MP4

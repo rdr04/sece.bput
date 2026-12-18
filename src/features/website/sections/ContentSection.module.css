@@ -33,7 +33,7 @@
 .kicker {
   margin: 0 0 18px;
   color: var(--accent);
-  font-family: Sora, Arial, sans-serif;
+  font-family: var(--font-sece-sora,Sora), Arial, sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -45,7 +45,7 @@
   align-items: flex-start;
   margin: 0;
   padding: 22px 24px 28px;
-  font-family: Sora, Arial, sans-serif;
+  font-family: var(--font-sece-sora,Sora), Arial, sans-serif;
   font-size: clamp(42px, 7vw, 88px);
   font-weight: 700;
   letter-spacing: -0.075em;
@@ -96,7 +96,7 @@
   color: #155ebd;
   background: #f3f8ff;
   box-shadow: 0 9px 24px rgb(16 38 75 / 9%);
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--font-sece-instrument,"Instrument Serif"), Georgia, serif;
   font-size: 0.9em;
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -117,7 +117,7 @@
 .intro > p {
   margin: 0;
   color: #51627b;
-  font-family: Sora, Arial, sans-serif;
+  font-family: var(--font-sece-sora,Sora), Arial, sans-serif;
   font-size: clamp(14px, 1.4vw, 17px);
   line-height: 1.75;
 }
@@ -233,7 +233,7 @@
   flex: 0 0 auto;
   min-height: 2.7em;
   margin: 0 0 10px;
-  font-family: Sora, Arial, sans-serif;
+  font-family: var(--font-sece-sora,Sora), Arial, sans-serif;
   font-size: clamp(13px, 1.3vw, 17px);
   line-height: 1.35;
   font-weight: 600;
@@ -262,7 +262,7 @@
   padding-top: 15px;
   border-top: 1px solid #e6eefb;
   color: #657792;
-  font-family: Sora, Arial, sans-serif;
+  font-family: var(--font-sece-sora,Sora), Arial, sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.09em;

@@ -38,7 +38,11 @@
     "backend/**/*.ts",
     "shared/**/*.ts",
     ".next-qa/types/**/*.ts",
-    ".next-qa/dev/types/**/*.ts"
+    ".next-qa/dev/types/**/*.ts",
+    ".next-perf-after/types/**/*.ts",
+    ".next-perf-after/dev/types/**/*.ts",
+    ".next-perf-final/types/**/*.ts",
+    ".next-perf-final/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

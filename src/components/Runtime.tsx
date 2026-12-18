@@ -43,7 +43,9 @@ export function Runtime({surface}: {surface:'website'|'software'|'student'|'card
         });
       }
       if(cancelled)return;
-      await loadScript('/runtime/motion.js');
+      if (surface === 'website' && !standaloneEventsPage) {
+        await Promise.all([loadScript('/runtime/motion.js'), loadScript('/runtime/bridge.js'), loadScript('/runtime/website.js')]);
+      } else await loadScript('/runtime/motion.js');
       if(cancelled)return;
       if(ready.current||standaloneEventsPage)return;
       if(surface==='website'){
@@ -56,9 +58,9 @@ export function Runtime({surface}: {surface:'website'|'software'|'student'|'card
       if(cancelled)return;
       if(surface==='student'||surface==='software')await loadScript('/dev/runtime/academic.js');
       if(cancelled)return;
-      await loadScript('/runtime/bridge.js');
+      if (surface !== 'website') await loadScript('/runtime/bridge.js');
       if(cancelled)return;
-      await loadScript(`${surface === 'student' || surface === 'software' ? '/dev/runtime' : '/runtime'}/${surface}.js`);
+      if (surface !== 'website') await loadScript(`${surface === 'student' || surface === 'software' ? '/dev/runtime' : '/runtime'}/${surface}.js`);
       if(cancelled)return;
       if(surface==='website') {
         disposeWebsite = (window as Window & { __seceMountWebsite?: () => () => void }).__seceMountWebsite?.();

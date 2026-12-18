@@ -12,6 +12,7 @@ import { gsap } from "gsap";
 type VolunteerCarouselRefs = {
   galleryRef: RefObject<HTMLDivElement | null>;
   columnCount: number;
+  initialColumn: number;
 };
 
 type DragState = {
@@ -32,6 +33,7 @@ const clamp = (value: number, min: number, max: number) =>
 export function useVolunteerCarousel({
   galleryRef,
   columnCount,
+  initialColumn,
 }: VolunteerCarouselRefs) {
   const [playing, setPlaying] = useState(true);
   const playingRef = useRef(true);
@@ -52,7 +54,7 @@ export function useVolunteerCarousel({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
-    const model = { p: 0 };
+    const model = { p: initialColumn };
     let step = 1;
     let width = 1;
     let view = 1;
@@ -65,6 +67,7 @@ export function useVolunteerCarousel({
     let attached = false;
     let direction = 1;
     let holdUntil = 0;
+    let openingTimer = 0;
     let tween: gsap.core.Tween | null = null;
     let reducedStateFrame = 0;
     let resizeObserver: ResizeObserver | null = null;
@@ -364,9 +367,24 @@ export function useVolunteerCarousel({
     if ("IntersectionObserver" in window) {
       intersectionObserver = new IntersectionObserver(
         (entries) => {
+          const entering = !visible && Boolean(entries[0]?.isIntersecting);
           visible = entries[0]?.isIntersecting ?? false;
+          if (entering) {
+            // Always show the same opening frame before resuming the carousel.
+            stopTween();
+            model.p = initialColumn;
+            velocity = 0;
+            direction = 1;
+            holdUntil = performance.now() + 2200;
+            render();
+            window.clearTimeout(openingTimer);
+            openingTimer = window.setTimeout(wake, 2250);
+          }
           if (visible) wake();
-          else sleep();
+          else {
+            window.clearTimeout(openingTimer);
+            sleep();
+          }
         },
         { threshold: 0.01 },
       );
@@ -379,6 +397,7 @@ export function useVolunteerCarousel({
     wake();
 
     return () => {
+      window.clearTimeout(openingTimer);
       if (reducedStateFrame) {
         window.cancelAnimationFrame(reducedStateFrame);
         reducedStateFrame = 0;
@@ -420,7 +439,7 @@ export function useVolunteerCarousel({
       reducedMotion.removeEventListener("change", onReducedMotionChange);
       controlsRef.current = null;
     };
-  }, [galleryRef, columnCount]);
+  }, [galleryRef, columnCount, initialColumn]);
 
   const previous = useCallback(() => {
     controlsRef.current?.move(-1);

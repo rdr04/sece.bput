@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from "react";
 import { gsap } from "gsap";
 import { scrollWebsiteTo } from '../scroll-engine';
@@ -543,7 +545,7 @@ export function WebsiteNavigation() {
 <div className="sn-bar">
 <a className="nh-brand" href={homeHref}>
           <span className="nh-logo">
-            <img alt="SECE logo" src="/images/a4c6cb95f2a6f5cb6817.webp" />
+            <Image alt="SECE logo" src="/images/a4c6cb95f2a6f5cb6817.webp" width={40} height={40} sizes="40px" loading="eager" />
           </span>
           <span>
             <b>SECE</b>

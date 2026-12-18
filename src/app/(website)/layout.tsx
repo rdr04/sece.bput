@@ -13,8 +13,9 @@ export const metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <RootDocument surface="website" fonts={fonts}>
+      <a className="website-skip-link" href="#website-main">Skip to main content</a>
       <WebsiteNavigation />
-      <main id="website-main" className="website-curtain-main">
+      <main id="website-main" className="website-curtain-main" tabIndex={-1}>
         {children}
       </main>
       <FooterSection />

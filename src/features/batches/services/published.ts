@@ -27,6 +27,8 @@ const emptyPortfolio = {
 const directoryOnlyStudents: PublicPortfolio[] = [
   { ...emptyPortfolio, slug: 'rudra-prasad-dutta', year: 2024, displayName: 'Rudra Prasad Dutta', directoryOnly: true },
   { ...emptyPortfolio, slug: 'biswajit-lenka', year: 2023, displayName: 'Biswajit Lenka', directoryOnly: true },
+  { ...emptyPortfolio, slug: 'ankit-kumar-pani', year: 2025, displayName: 'Ankit Kumar Pani', portrait: '/Volunteers/Batch2025/ankitpani.jpeg', directoryOnly: true },
+  { ...emptyPortfolio, slug: 'samikshya-sahoo', year: 2026, displayName: 'Samikshya Sahoo', portrait: '/Volunteers/Batch2026/Samiskhya.png', directoryOnly: true },
 ];
 
 export async function getPublishedBatch(year: number, programme: Programme): Promise<BatchContent> {

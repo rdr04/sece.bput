@@ -47,7 +47,7 @@ export function StudentPortfolio({ student: s }: { student: PublicPortfolio }) {
           ).label,
           role: s.council.trim() || undefined,
           focus:
-            s.interests.slice(0, 2).join(" Â· ") || s.tagline || undefined,
+            s.interests.slice(0, 2).join(" · ") || s.tagline || undefined,
           portraitUrl: s.portrait,
         }}
       />
@@ -88,7 +88,7 @@ export function StudentPortfolio({ student: s }: { student: PublicPortfolio }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {l.label} ?
+                {l.label} ↗
               </a>
             ),
         )}
@@ -172,7 +172,7 @@ export function StudentPortfolio({ student: s }: { student: PublicPortfolio }) {
       <section className="section" id="portfolio-next">
         <div className="eyebrow">10 / THE NEXT CHAPTER</div>
         <h2>
-          It?s only <em>the beginning.</em>
+          It's only <em>the beginning.</em>
         </h2>
         {s.ambitions ? <p>{s.ambitions}</p> : <ContentState kind="text" count={1} />}
         {s.messageToJuniors && <blockquote>{s.messageToJuniors}</blockquote>}

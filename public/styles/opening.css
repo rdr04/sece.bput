@@ -1,0 +1,19 @@
+#nh-shell{position:relative;background:#fff;height:auto}
+.hero-scroll{position:relative;overflow:hidden;transform-origin:50% 0;background:#fff}
+.hero-frame{position:relative;isolation:isolate}
+.hero-identity{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:12px;white-space:nowrap;color:#fff;pointer-events:none;z-index:10}
+.hero-identity img{width:30px;height:30px;object-fit:contain;flex:none}
+.hero-identity-text{font:700 24px/1.3 var(--font-sece-sora-bold,Sora),Arial,sans-serif;letter-spacing:-.01em;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;white-space:pre}
+.hero-frame-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:11;contain:strict}
+html[data-sece-opening="pending"] #nh-shell,html[data-sece-opening="pending"] .hero-scroll{background:#121212}
+html[data-sece-opening="pending"] .hero-content{opacity:0}
+html[data-sece-opening="pending"] .navbar-anchor{opacity:0}
+html[data-sece-opening="pending"] .hero-identity{opacity:1}
+html[data-sece-opening="pending"] .hero-identity img,html[data-sece-opening="pending"] .hero-identity-text{opacity:0}
+html:not([data-sece-opening="pending"]) .hero-identity,html:not([data-sece-opening="pending"]) .hero-frame-outline{display:none}
+html:not([data-sece-opening="pending"]) .hero-frame{clip-path:none!important}
+html:not([data-sece-opening="pending"]) .hero-content{opacity:1!important}
+.website-skip-link{position:fixed;top:8px;left:8px;z-index:2147483001;padding:12px 18px;background:#fff;color:#003b7a;border:2px solid currentColor;border-radius:8px;transform:translateY(-150%)}
+.website-skip-link:focus{transform:translateY(0)}
+#communities button.cm-ex{width:100%;border:0;background:transparent;padding:0;text-align:left;font-family:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.hero-identity,.hero-frame-outline{display:none!important}.hero-frame{clip-path:none!important}.hero-content,.navbar-anchor{opacity:1!important}.hero-scroll{transform:none!important;border-radius:0!important}}

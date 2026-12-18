@@ -3,7 +3,7 @@ create function public.validate_role_assignment() returns trigger language plpgs
 declare code text; designation text; owner_id uuid;
 begin
  select r.code into code from public.roles r where r.id=new.role_id;
- if code in ('GS','JS','SH','TS','TR','EC','PM','DD') then
+ if code in ('GS','JS','SH','TS','TR','EC','pm','DD') then
   if new.appointment_id is null then raise exception 'Council role requires appointment'; end if;
   select a.designation,a.user_id into designation,owner_id from public.council_appointments a where a.id=new.appointment_id;
   if designation<>code or owner_id<>new.user_id then raise exception 'Appointment does not match role identity'; end if;

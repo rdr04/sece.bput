@@ -11,6 +11,21 @@ test('workspace animations wait for hydration', async ({page}) => {
   await expect(page.locator('#workspaces')).toHaveAttribute('data-hydrated', 'true');
   expect(hydrationErrors).toEqual([]);
 });
+test('opening and route loading screens settle reliably', async ({page}) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.seceOpening), { timeout: 5000 }).toBe('done');
+  await expect(page.locator('#nh-shell')).toHaveJSProperty('inert', false);
+
+  await page.goto('/events', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL(/\/events$/);
+  await expect(page.getByRole('status', { name: 'Loading page' })).toHaveCount(0);
+});
+test('hero allows vertical page scrolling', async ({page}) => {
+  await page.goto('/');
+  await expect(page.locator('#nh-shell')).toHaveJSProperty('inert', false);
+  await page.mouse.wheel(0, 700);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+});
 test('mobile navigation is flush with the top edge', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');

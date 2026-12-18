@@ -30,10 +30,11 @@ export function EventsSection() {
               className="ev-viewport"
               tabIndex={0}
               role="region"
-              aria-label="Events and workshops gallery"
+              aria-roledescription="carousel"
+              aria-label="Experience it events carousel"
             >
               <div className="ev-track">
-                <article className="ev-card" data-event={0}>
+                <article className="ev-card" data-event={0} role="group" aria-roledescription="slide" aria-label="1 of 4">
                   <div className="ev-media">
                     <img
                       src="https://images.pexels.com/photos/2182863/pexels-photo-2182863.jpeg?auto=compress&cs=tinysrgb&w=900"
@@ -41,6 +42,7 @@ export function EventsSection() {
                       alt="Illustrative engineering imagery"
                       loading="lazy"
                       decoding="async"
+                      draggable={false}
                       data-source-error="this.onerror=null;this.src=this.dataset.fallback"
                     />
                   </div>
@@ -63,7 +65,7 @@ export function EventsSection() {
                     </button>
                   </div>
                 </article>
-                <article className="ev-card" data-event={1}>
+                <article className="ev-card" data-event={1} role="group" aria-roledescription="slide" aria-label="2 of 4">
                   <div className="ev-media">
                     <img
                       src="https://images.pexels.com/photos/11679113/pexels-photo-11679113.jpeg?auto=compress&cs=tinysrgb&w=900"
@@ -71,6 +73,7 @@ export function EventsSection() {
                       alt="Illustrative engineering imagery"
                       loading="lazy"
                       decoding="async"
+                      draggable={false}
                       data-source-error="this.onerror=null;this.src=this.dataset.fallback"
                     />
                   </div>
@@ -93,7 +96,7 @@ export function EventsSection() {
                     </button>
                   </div>
                 </article>
-                <article className="ev-card" data-event={2}>
+                <article className="ev-card" data-event={2} role="group" aria-roledescription="slide" aria-label="3 of 4">
                   <div className="ev-media">
                     <img
                       src="https://images.pexels.com/photos/35157345/pexels-photo-35157345.jpeg?auto=compress&cs=tinysrgb&w=900"
@@ -101,6 +104,7 @@ export function EventsSection() {
                       alt="Illustrative engineering imagery"
                       loading="lazy"
                       decoding="async"
+                      draggable={false}
                       data-source-error="this.onerror=null;this.src=this.dataset.fallback"
                     />
                   </div>
@@ -123,7 +127,7 @@ export function EventsSection() {
                     </button>
                   </div>
                 </article>
-                <article className="ev-card" data-event={3}>
+                <article className="ev-card" data-event={3} role="group" aria-roledescription="slide" aria-label="4 of 4">
                   <div className="ev-media">
                     <img
                       src="https://images.pexels.com/photos/11679115/pexels-photo-11679115.jpeg?auto=compress&cs=tinysrgb&w=900"
@@ -131,6 +135,7 @@ export function EventsSection() {
                       alt="Illustrative engineering imagery"
                       loading="lazy"
                       decoding="async"
+                      draggable={false}
                       data-source-error="this.onerror=null;this.src=this.dataset.fallback"
                     />
                   </div>
@@ -164,7 +169,7 @@ export function EventsSection() {
                   <i />
                 </span>
               </div>
-              <span className="ev-hint">Scroll to explore the experiences</span>
+              <span className="ev-hint">Swipe to explore the experiences</span>
               <div className="ev-controls">
                 <button
                   type="button"

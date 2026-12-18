@@ -1,11 +1,14 @@
 "use client";
 
+// Remount the animated gallery on edits so Fast Refresh cannot retain stale hook state.
+// @refresh reset
+
 import { useRef } from "react";
 import { useVolunteerCarousel } from "../../hooks/useVolunteerCarousel";
 import { PortraitPlaceholder } from "./PortraitPlaceholder";
-import mediaManifest from '../../volunteer-media.json';
 
-const optimizedMedia: Record<string, {small:string;large:string}> = mediaManifest;
+
+
 
 export type ApprovedVolunteerPortrait = {
   id: string;
@@ -13,65 +16,55 @@ export type ApprovedVolunteerPortrait = {
   alt?: string;
 };
 
-const volunteerPhotoAssets = [
-  {
-    src: "/Volunteers/DSC_7709(1).jpg",
-    alt: "SECE student presenting a plant to a guest at BPUT Research Conclave 2026.",
-    repetitions: 4,
-  },
-  {
-    src: "/Volunteers/DSC_7709.JPG",
-    alt: "SECE student presenting a plant at BPUT Research Conclave 2026.",
-    repetitions: 4,
-  },
-  {
-    src: "/Volunteers/DSC_7710.JPG",
-    alt: "SECE student presenting a plant to a guest at BPUT Foundation Day.",
-    repetitions: 6,
-  },
-  {
-    src: "/Volunteers/DSC_7766.JPG",
-    alt: "SECE student speaking at BPUT Research Conclave 2026.",
-    repetitions: 4,
-  },
-  {
-    src: "/Volunteers/DSC_8280.JPG",
-    alt: "Two SECE students at a campus event.",
-    repetitions: 4,
-  },
-  {
-    src: "/Volunteers/DSC_8911.JPG",
-    alt: "SECE student speaking at BPUT Research Conclave 2026.",
-    repetitions: 4,
-  },
-  {
-    src: "/Volunteers/DSC_9218.JPG",
-    alt: "SECE students gathered at a campus event.",
-    repetitions: 4,
-  },
-  {
-    src: "/Volunteers/DSC_9233.JPG",
-    alt: "SECE students gathered for a group photo at a campus event.",
-    repetitions: 4,
-  },
-  {
-    src: "/Volunteers/DSC_9234.JPG",
-    alt: "SECE students gathered for a group photo at a campus event.",
-    repetitions: 4,
-  },
-  {
-    src: "/Volunteers/DSC_9235.JPG",
-    alt: "Two SECE students at a campus event.",
-    repetitions: 4,
-  },
-];
-
+// Column 9 stays at the center on desktop and mobile.
 const initialVolunteerPortraits: ApprovedVolunteerPortrait[] = Array.from(
-  { length: Math.max(...volunteerPhotoAssets.map(({ repetitions }) => repetitions)) },
-  (_, round) => volunteerPhotoAssets.filter((photo) => photo.repetitions > round),
-)
-  .flat()
-  .map((photo, index) => ({ id: `portrait-slot-${index + 1}`, ...photo }));
+  { length: 54 },
+  (_, index) => ({ id: `portrait-slot-${index}` }),
+);
+
+const addVolunteerAt = (
+  column: number,
+  row: number,
+  id: string,
+  src: string,
+  alt: string,
+) => {
+  const slot = row * 18 + column;
+  initialVolunteerPortraits[slot] = {
+    id,
+    src: src.startsWith("/") ? src : `/Volunteers/${src}`,
+    alt,
+  };
+};
+
+// Center cluster
+// Batch 2023 frames Samiskhya above and below; Barsha is immediately right.
+addVolunteerAt(9, 1, "Samiskhya", "Batch2026/Samiskhya.png", "Samiskhya");
+addVolunteerAt(9, 0, "Anushka", "Batch2023/Anushka.jpeg", "Anushka");
+
+// Boys fill outer positions, Batch 2024 before Batch 2025.
+addVolunteerAt(8, 0, "Amlan", "Batch2024/Amlan.png", "Amlan");
+addVolunteerAt(11, 0, "Kartik", "Batch2024/kartik.png", "Kartik");
+addVolunteerAt(7, 0, "Partha", "Batch2024/partha.png", "Partha");
+addVolunteerAt(12, 0, "KB", "/CouncilMembers/KB.png", "Kamesh Behera");
+addVolunteerAt(10, 0, "Shritam", "Batch2024/Shritam.png", "Shritam");
+addVolunteerAt(7, 2, "Hemanta", "Batch2025/hemanta.jpeg", "Hemanta");
+addVolunteerAt(11, 2, "Gotham", "Batch2025/gotham.jpeg", "Gotham");
+addVolunteerAt(6, 2, "Prajnaditya", "Batch2025/prajnaditya.jpeg", "Prajnaditya");
+
+// Girls surround the center on both sides: Batch 2024, then Batch 2025.
+addVolunteerAt(10, 1, "Barsha", "Batch2024/Barsha.png", "Barsha");
+addVolunteerAt(12, 1, "Dhriti", "Batch2024/Dhriti.png", "Dhriti");
+addVolunteerAt(8, 1, "Amrita", "Batch2026/amrita.jpeg", "Amrita");
+addVolunteerAt(13, 1, "Pratyusha", "/Volunteers/Batch2026/pratyusha.png", "Pratyusha");
+addVolunteerAt(8, 2, "Ankit-Pani", "Batch2025/ankitpani.jpeg", "Ankit Pani");
+addVolunteerAt(14, 1, "Batch2025-1", "Batch2025/IMG_20261206_125215150_HDR_AE.jpg.jpeg", "SECE Batch 2025 volunteer");
+addVolunteerAt(6, 1, "Payal", "Batch2024/payal.png", "Payal");
+addVolunteerAt(9, 2, "Sriya", "Batch2023/Sriya.jpeg", "Sriya");
+addVolunteerAt(10, 2, "Batch2025-2", "Batch2025/IMG20261205222016.jpg.jpeg", "SECE Batch 2025 volunteer");
+addVolunteerAt(7, 1, "Batch2025-3", "Batch2025/IMG-20261205-WA0011.jpg.jpeg", "SECE Batch 2025 volunteer");
+addVolunteerAt(11, 1, "Batch2025-4", "Batch2025/IMG-20261207-WA0001.jpg.jpeg", "SECE Batch 2025 volunteer");
+
 
 type VolunteerCarouselProps = {
   volunteers?: readonly ApprovedVolunteerPortrait[];
@@ -82,11 +75,14 @@ export function VolunteerCarousel({
 }: VolunteerCarouselProps) {
   const galleryRef = useRef<HTMLDivElement>(null);
   const columnCount = Math.ceil(volunteers.length / 3);
+  const centerIndex = volunteers.findIndex((portrait) => portrait.id === "Samiskhya");
+  const initialColumn = centerIndex < 0 ? 0 : centerIndex % columnCount;
   const photoCount = volunteers.filter((portrait) => portrait.src).length;
   const pendingCount = volunteers.length - photoCount;
   const { playing, previous, next, togglePlaying } = useVolunteerCarousel({
     galleryRef,
     columnCount,
+    initialColumn,
   });
 
   return (
@@ -130,7 +126,7 @@ export function VolunteerCarousel({
       >
         {Array.from({ length: columnCount }, (_, columnIndex) => {
           const relative =
-            ((columnIndex + columnCount / 2) % columnCount) - columnCount / 2;
+            ((columnIndex - initialColumn + columnCount * 1.5) % columnCount) - columnCount / 2;
           return (
             <div
               key={`column-${columnIndex}`}
@@ -157,8 +153,7 @@ export function VolunteerCarousel({
                     <div className="ec-vol-photo">
                       {portrait.src ? (
                         <img
-                          src={optimizedMedia[portrait.src]?.large ?? portrait.src}
-                          srcSet={optimizedMedia[portrait.src] ? `${optimizedMedia[portrait.src].small} 360w, ${optimizedMedia[portrait.src].large} 720w` : undefined}
+                          src={portrait.src}
                           sizes="(max-width: 600px) 35vw, (max-width: 1100px) 20vw, 240px"
                           alt={portrait.alt ?? ""}
                           width={120}
